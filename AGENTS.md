@@ -57,7 +57,8 @@ Running the extension needs Chrome. AI intake and AI review need the user's Anth
 - Library modules in `src/` start with a short comment that says what the file does. Comments explain why, not what.
 - Tests live in `test/*.test.js` and use Vitest (`test`, `beforeEach`) with `node:assert/strict`. Tests that touch Chrome APIs stub `globalThis.chrome` (see `test/demo.test.js`).
 - Runtime dependencies are only `@anthropic-ai/sdk`, `fflate` and `pdfjs-dist`. Dev dependencies: `esbuild`, `oxlint` and `oxfmt` (pinned to an exact version, because its output can change before 1.0).
-- Commit messages: one imperative sentence, capitalised, no prefix (for example "Add drop-anything document intake with auto-sorting and extraction").
+- Commit messages and PR titles: Conventional Commits with a short lowercase imperative subject (for example `feat: add drop-anything document intake with auto-sorting and extraction`). The squash commit takes the PR title, and release-please reads it to pick the next version.
+- Do not edit the version in `package.json`, `package-lock.json` or `static/manifest.json`, or `CHANGELOG.md`, by hand. The release PR from release-please updates them.
 - Users see a readiness band, never a percentage. Never describe it, or any AI output, as a chance or probability of approval. The only percentage shown is the published refusal rate, with its source.
 
 ## Rules

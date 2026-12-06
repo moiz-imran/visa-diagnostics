@@ -159,6 +159,8 @@ test/                       Vitest unit tests
 npm run package      # builds and writes release/visa-diagnostics-<version>.zip
 ```
 
+Each GitHub release also has this zip attached, built by the release workflow.
+
 - Store copy, the single-purpose statement, permission justifications and privacy-form answers are in [`docs/store-listing.md`](docs/store-listing.md), along with a pre-submission checklist.
 - The privacy policy is in [`docs/privacy-policy.md`](docs/privacy-policy.md). Fill in the placeholders and publish it, for example with GitHub Pages from `/docs`.
 - Screenshots (1280×800) and promo tiles (440×280 and 1400×560) are in [`store-assets/`](store-assets/).

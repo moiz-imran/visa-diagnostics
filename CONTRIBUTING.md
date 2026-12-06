@@ -31,7 +31,11 @@ Never commit real documents (passports, bank statements, payslips, ID cards) or 
 
 ## Commit messages
 
-One imperative sentence, capitalised, no prefix. For example: `Add drop-anything document intake with auto-sorting and extraction`.
+Use [Conventional Commits](https://www.conventionalcommits.org) for commits and PR titles: a type, then a short lowercase imperative subject. For example: `feat: add drop-anything document intake with auto-sorting and extraction`. Pull requests are squash-merged, so the PR title becomes the commit on `main`. CI fails a PR whose title is not a Conventional Commit.
+
+## Releases
+
+[release-please](https://github.com/googleapis/release-please) keeps a release PR open. Each merged `fix:` PR adds a patch release to it, `feat:` a minor release, and `feat!:` or a `BREAKING CHANGE:` footer a major release. The release PR updates `CHANGELOG.md` and the version in `package.json`, `package-lock.json` and `static/manifest.json`. Merging it tags the version, publishes the GitHub release and attaches the extension zip.
 
 ## Review
 
