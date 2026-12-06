@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in the extension does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach real visa documents, passport scans, bank statements or API keys. Use the sample applicant if you can.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Load the sample applicant
+        2. Open https://www.gov.uk/standard-visitor
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version and Chrome version
+      placeholder: 1.0.0, Chrome 131
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console errors
+      description: Errors from the dashboard, panel or service worker console. Remove any personal data first.
+      render: text

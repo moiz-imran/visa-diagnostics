@@ -1,0 +1,30 @@
+{
+  "name": "visa-diagnostics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that keeps your visa documents at hand on visa websites and scores how ready your application file is.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "test": "vitest run",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "package": "node package.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.133.0",
+    "fflate": "^0.8.3",
+    "pdfjs-dist": "^6.4.299"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "^1.96.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a new destination, document type, visa site or other change.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you are trying to do and why the extension does not help today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: For a new destination or site, link the official requirements or statistics page.
+    validations:
+      required: true

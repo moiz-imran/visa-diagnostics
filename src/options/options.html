@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Visa Diagnostics</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 16px 64px;
+      }
+      .masthead {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .masthead img {
+        flex: none;
+      }
+      .masthead .brand {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 200px;
+        gap: 0;
+        align-items: start;
+      }
+      main > * + * {
+        margin-top: 16px;
+      }
+      section > h2 + *,
+      .section-head + * {
+        margin-top: 12px;
+      }
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      /* Cover label: the first thing on the file. */
+      .cover {
+        border-top: 3px solid var(--ink);
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 24px;
+        margin-bottom: 20px;
+      }
+      .cover-dest {
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+      .cover-dest strong {
+        color: var(--ink);
+        font-size: 15px;
+      }
+      .cover .band-label {
+        margin: 6px 0 22px;
+      }
+      .cover-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        color: var(--ink-2);
+        font-size: 12.5px;
+      }
+      .cover-fixes {
+        border-left: 1px solid var(--rule);
+        padding-left: 24px;
+      }
+      .cover-fixes h2 {
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+      .fix-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      /* Index tabs down the right edge. */
+      .index {
+        position: sticky;
+        top: 16px;
+      }
+      .index {
+        padding-top: 12px;
+      }
+      .index h2 {
+        font-size: 12.5px;
+        color: var(--ink-2);
+        font-weight: 600;
+        margin: 0 0 8px 12px;
+      }
+      .index ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .index li + li {
+        margin-top: 3px;
+      }
+      .index a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: -1px;
+        padding: 5px 10px 5px 12px;
+        background: var(--sheet);
+        border: 1px solid var(--rule);
+        border-left: 0;
+        border-radius: 0 3px 3px 0;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 12.5px;
+        transition:
+          transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.12s;
+      }
+      .index a:hover {
+        transform: translateX(-3px);
+        border-color: var(--action);
+      }
+      .index a .label {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .index a.is-empty {
+        background: var(--sheet-2);
+        color: var(--ink-2);
+      }
+      .index a .mark {
+        width: 14px;
+        height: 14px;
+      }
+      .index .mark-filed {
+        color: var(--good);
+      }
+      .index .gap {
+        margin-top: 10px;
+      }
+
+      /* Front pocket */
+      .pocket {
+        border: 1px dashed var(--rule-strong);
+        border-radius: 2px;
+        padding: 26px 18px;
+        text-align: center;
+        background: var(--sheet-2);
+        transition:
+          background-color 0.15s,
+          border-color 0.15s;
+      }
+      .pocket.over {
+        border-color: var(--action);
+        background: var(--action-soft);
+      }
+      .pocket.busy {
+        opacity: 0.6;
+        pointer-events: none;
+      }
+      .pocket-title {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+      .pocket p {
+        margin-inline: auto;
+      }
+
+      /* Sleeves */
+      .sleeves {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .group-title {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ink-2);
+        padding: 8px 0 0;
+      }
+      .sleeve-title {
+        font-size: 15px;
+        font-weight: 650;
+      }
+      .sleeve-hint {
+        margin-top: 4px;
+      }
+      .paper {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: start;
+        margin-top: 12px;
+        padding: 12px;
+        background: var(--sheet-2);
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+      }
+      .thumb {
+        width: 64px;
+        height: 80px;
+        border: 1px solid var(--rule);
+        border-radius: 1px;
+        overflow: hidden;
+        display: grid;
+        align-items: end;
+        padding: 6px;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--ink-2);
+        text-decoration: none;
+        background:
+          linear-gradient(225deg, var(--sheet-2) 0 9px, var(--rule) 9px 10px, transparent 10px),
+          repeating-linear-gradient(to bottom, transparent 0 11px, var(--rule) 11px 12px) 8px 14px / calc(100% - 16px) 36px no-repeat,
+          var(--sheet);
+      }
+      .thumb img {
+        margin: -6px;
+        width: calc(100% + 12px);
+        height: calc(100% + 12px);
+      }
+      .thumb img {
+        object-fit: cover;
+      }
+      .paper-name {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 14px;
+        margin-top: 4px;
+      }
+      .paper-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .paper-actions select {
+        width: auto;
+        max-width: 180px;
+      }
+      .doc-meta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .doc-meta label {
+        width: 160px;
+      }
+      details summary {
+        cursor: pointer;
+        color: var(--ink-2);
+        margin-top: 6px;
+      }
+
+      /* Loose papers */
+      .label-row {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip.guess {
+        border-color: var(--action);
+        color: var(--action);
+      }
+      .chip.quiet {
+        color: var(--ink-2);
+        border-style: dashed;
+      }
+      .chip-select {
+        width: auto;
+        font-size: 13px;
+        min-height: 32px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 14px 16px;
+      }
+      .fieldset + .fieldset {
+        border-top: 1px solid var(--rule);
+        padding-top: 16px;
+        margin-top: 16px;
+      }
+      .fieldset h3 {
+        margin-bottom: 12px;
+      }
+      .saved {
+        margin-left: auto;
+        transition: opacity 0.3s;
+      }
+      .disclaimer {
+        font-size: 12px;
+        color: var(--ink-2);
+        margin-top: 12px;
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        /* Cover first, then the index, then the sleeves. */
+        .file {
+          display: contents;
+        }
+        .cover {
+          order: -2;
+        }
+        .index {
+          min-width: 0;
+          position: static;
+          order: -1;
+          margin-bottom: 16px;
+          padding-top: 0;
+        }
+        .index ol {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 4px;
+        }
+        .index li + li {
+          margin-top: 0;
+        }
+        .index a {
+          margin-left: 0;
+          border-left: 1px solid var(--rule);
+          border-radius: 3px;
+          padding: 6px 8px;
+          justify-content: space-between;
+        }
+        .index a:hover {
+          transform: none;
+        }
+        .index .gap {
+          grid-column: 1 / -1;
+          margin-top: 0;
+        }
+        .index h2 {
+          margin-left: 0;
+        }
+        .cover {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .cover-fixes {
+          border-left: 0;
+          border-top: 1px solid var(--rule);
+          padding: 14px 0 0;
+        }
+      }
+      @media (max-width: 560px) {
+        .paper {
+          grid-template-columns: 48px minmax(0, 1fr);
+        }
+        .thumb {
+          width: 48px;
+          height: 60px;
+        }
+        .paper-actions {
+          grid-column: 1 / -1;
+          justify-content: flex-start;
+        }
+        .label-row {
+          grid-template-columns: 48px minmax(0, 1fr);
+        }
+        .band-label {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <img src="icons/icon48.png" width="28" height="28" alt="" />
+        <div>
+          <div class="brand">Visa Diagnostics</div>
+          <p class="muted small">Your documents stay in this browser unless you turn on Claude. The panel opens on its own on visa websites.</p>
+        </div>
+        <span id="saved" class="muted small saved" role="status" style="opacity: 0">Saved</span>
+      </header>
+      <div class="layout">
+        <div class="file">
+          <section id="cover" class="card cover" aria-label="Readiness"></section>
+          <main id="main"></main>
+        </div>
+        <nav id="side" class="index" aria-label="File index"></nav>
+      </div>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>

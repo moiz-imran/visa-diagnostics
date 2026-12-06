@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T15:00:03+00:00",
+  "title": "Design System: Visa Diagnostics",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "neutral",
+        "displayName": "Board Grey",
+        "canonical": "oklch(92.4% 0.006 255.5)",
+        "tonalRamp": [
+          "oklch(15% 0.006 255.5)",
+          "oklch(25% 0.006 255.5)",
+          "oklch(35% 0.006 255.5)",
+          "oklch(45% 0.006 255.5)",
+          "oklch(55% 0.006 255.5)",
+          "oklch(70% 0.006 255.5)",
+          "oklch(85% 0.006 255.5)",
+          "oklch(95% 0.006 255.5)"
+        ],
+        "theme": "light"
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(25% 0.000 89.9)",
+          "oklch(35% 0.000 89.9)",
+          "oklch(45% 0.000 89.9)",
+          "oklch(55% 0.000 89.9)",
+          "oklch(70% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ],
+        "theme": "light"
+      },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Underlay",
+        "canonical": "oklch(97.0% 0.003 264.5)",
+        "tonalRamp": [
+          "oklch(15% 0.003 264.5)",
+          "oklch(25% 0.003 264.5)",
+          "oklch(35% 0.003 264.5)",
+          "oklch(45% 0.003 264.5)",
+          "oklch(55% 0.003 264.5)",
+          "oklch(70% 0.003 264.5)",
+          "oklch(85% 0.003 264.5)",
+          "oklch(95% 0.003 264.5)"
+        ],
+        "theme": "light"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "oklch(21.2% 0.009 255.6)",
+        "tonalRamp": [
+          "oklch(15% 0.009 255.6)",
+          "oklch(25% 0.009 255.6)",
+          "oklch(35% 0.009 255.6)",
+          "oklch(45% 0.009 255.6)",
+          "oklch(55% 0.009 255.6)",
+          "oklch(70% 0.009 255.6)",
+          "oklch(85% 0.009 255.6)",
+          "oklch(95% 0.009 255.6)"
+        ],
+        "theme": "light"
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "oklch(43.5% 0.019 254.0)",
+        "tonalRamp": [
+          "oklch(15% 0.019 254.0)",
+          "oklch(25% 0.019 254.0)",
+          "oklch(35% 0.019 254.0)",
+          "oklch(45% 0.019 254.0)",
+          "oklch(55% 0.019 254.0)",
+          "oklch(70% 0.019 254.0)",
+          "oklch(85% 0.019 254.0)",
+          "oklch(95% 0.019 254.0)"
+        ],
+        "theme": "light"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(86.2% 0.010 252.8)",
+        "tonalRamp": [
+          "oklch(15% 0.010 252.8)",
+          "oklch(25% 0.010 252.8)",
+          "oklch(35% 0.010 252.8)",
+          "oklch(45% 0.010 252.8)",
+          "oklch(55% 0.010 252.8)",
+          "oklch(70% 0.010 252.8)",
+          "oklch(85% 0.010 252.8)",
+          "oklch(95% 0.010 252.8)"
+        ],
+        "theme": "light"
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "oklch(65.7% 0.018 254.0)",
+        "tonalRamp": [
+          "oklch(15% 0.018 254.0)",
+          "oklch(25% 0.018 254.0)",
+          "oklch(35% 0.018 254.0)",
+          "oklch(45% 0.018 254.0)",
+          "oklch(55% 0.018 254.0)",
+          "oklch(70% 0.018 254.0)",
+          "oklch(85% 0.018 254.0)",
+          "oklch(95% 0.018 254.0)"
+        ],
+        "theme": "light"
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Cobalt Ink",
+        "canonical": "oklch(44.6% 0.207 267.0)",
+        "tonalRamp": [
+          "oklch(15% 0.200 267.0)",
+          "oklch(25% 0.200 267.0)",
+          "oklch(35% 0.200 267.0)",
+          "oklch(45% 0.200 267.0)",
+          "oklch(55% 0.200 267.0)",
+          "oklch(70% 0.200 267.0)",
+          "oklch(85% 0.200 267.0)",
+          "oklch(95% 0.200 267.0)"
+        ],
+        "theme": "light"
+      },
+      "action-ink": {
+        "role": "primary",
+        "displayName": "Ink on Cobalt",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(25% 0.000 89.9)",
+          "oklch(35% 0.000 89.9)",
+          "oklch(45% 0.000 89.9)",
+          "oklch(55% 0.000 89.9)",
+          "oklch(70% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ],
+        "theme": "light"
+      },
+      "action-soft": {
+        "role": "primary",
+        "displayName": "Cobalt Wash",
+        "canonical": "oklch(94.2% 0.022 274.7)",
+        "tonalRamp": [
+          "oklch(15% 0.022 274.7)",
+          "oklch(25% 0.022 274.7)",
+          "oklch(35% 0.022 274.7)",
+          "oklch(45% 0.022 274.7)",
+          "oklch(55% 0.022 274.7)",
+          "oklch(70% 0.022 274.7)",
+          "oklch(85% 0.022 274.7)",
+          "oklch(95% 0.022 274.7)"
+        ],
+        "theme": "light"
+      },
+      "good": {
+        "role": "tone",
+        "displayName": "Filed Green",
+        "canonical": "oklch(48.1% 0.118 151.5)",
+        "tonalRamp": [
+          "oklch(15% 0.118 151.5)",
+          "oklch(25% 0.118 151.5)",
+          "oklch(35% 0.118 151.5)",
+          "oklch(45% 0.118 151.5)",
+          "oklch(55% 0.118 151.5)",
+          "oklch(70% 0.118 151.5)",
+          "oklch(85% 0.118 151.5)",
+          "oklch(95% 0.118 151.5)"
+        ],
+        "theme": "light"
+      },
+      "ok": {
+        "role": "tone",
+        "displayName": "Ochre",
+        "canonical": "oklch(49.2% 0.101 86.4)",
+        "tonalRamp": [
+          "oklch(15% 0.101 86.4)",
+          "oklch(25% 0.101 86.4)",
+          "oklch(35% 0.101 86.4)",
+          "oklch(45% 0.101 86.4)",
+          "oklch(55% 0.101 86.4)",
+          "oklch(70% 0.101 86.4)",
+          "oklch(85% 0.101 86.4)",
+          "oklch(95% 0.101 86.4)"
+        ],
+        "theme": "light"
+      },
+      "warn": {
+        "role": "tone",
+        "displayName": "Rust",
+        "canonical": "oklch(51.1% 0.141 44.9)",
+        "tonalRamp": [
+          "oklch(15% 0.141 44.9)",
+          "oklch(25% 0.141 44.9)",
+          "oklch(35% 0.141 44.9)",
+          "oklch(45% 0.141 44.9)",
+          "oklch(55% 0.141 44.9)",
+          "oklch(70% 0.141 44.9)",
+          "oklch(85% 0.141 44.9)",
+          "oklch(95% 0.141 44.9)"
+        ],
+        "theme": "light"
+      },
+      "bad": {
+        "role": "tone",
+        "displayName": "Stamp Red",
+        "canonical": "oklch(49.6% 0.176 29.2)",
+        "tonalRamp": [
+          "oklch(15% 0.176 29.2)",
+          "oklch(25% 0.176 29.2)",
+          "oklch(35% 0.176 29.2)",
+          "oklch(45% 0.176 29.2)",
+          "oklch(55% 0.176 29.2)",
+          "oklch(70% 0.176 29.2)",
+          "oklch(85% 0.176 29.2)",
+          "oklch(95% 0.176 29.2)"
+        ],
+        "theme": "light"
+      },
+      "board-dark": {
+        "role": "neutral",
+        "displayName": "Board Grey (dark)",
+        "canonical": "oklch(18.6% 0.007 258.4)",
+        "tonalRamp": [
+          "oklch(15% 0.007 258.4)",
+          "oklch(25% 0.007 258.4)",
+          "oklch(35% 0.007 258.4)",
+          "oklch(45% 0.007 258.4)",
+          "oklch(55% 0.007 258.4)",
+          "oklch(70% 0.007 258.4)",
+          "oklch(85% 0.007 258.4)",
+          "oklch(95% 0.007 258.4)"
+        ],
+        "theme": "dark"
+      },
+      "sheet-dark": {
+        "role": "neutral",
+        "displayName": "Sheet White (dark)",
+        "canonical": "oklch(23.4% 0.009 255.6)",
+        "tonalRamp": [
+          "oklch(15% 0.009 255.6)",
+          "oklch(25% 0.009 255.6)",
+          "oklch(35% 0.009 255.6)",
+          "oklch(45% 0.009 255.6)",
+          "oklch(55% 0.009 255.6)",
+          "oklch(70% 0.009 255.6)",
+          "oklch(85% 0.009 255.6)",
+          "oklch(95% 0.009 255.6)"
+        ],
+        "theme": "dark"
+      },
+      "sheet-2-dark": {
+        "role": "neutral",
+        "displayName": "Underlay (dark)",
+        "canonical": "oklch(26.2% 0.009 248.2)",
+        "tonalRamp": [
+          "oklch(15% 0.009 248.2)",
+          "oklch(25% 0.009 248.2)",
+          "oklch(35% 0.009 248.2)",
+          "oklch(45% 0.009 248.2)",
+          "oklch(55% 0.009 248.2)",
+          "oklch(70% 0.009 248.2)",
+          "oklch(85% 0.009 248.2)",
+          "oklch(95% 0.009 248.2)"
+        ],
+        "theme": "dark"
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Graphite Ink (dark)",
+        "canonical": "oklch(93.6% 0.005 258.3)",
+        "tonalRamp": [
+          "oklch(15% 0.005 258.3)",
+          "oklch(25% 0.005 258.3)",
+          "oklch(35% 0.005 258.3)",
+          "oklch(45% 0.005 258.3)",
+          "oklch(55% 0.005 258.3)",
+          "oklch(70% 0.005 258.3)",
+          "oklch(85% 0.005 258.3)",
+          "oklch(95% 0.005 258.3)"
+        ],
+        "theme": "dark"
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Pencil (dark)",
+        "canonical": "oklch(74.8% 0.017 253.9)",
+        "tonalRamp": [
+          "oklch(15% 0.017 253.9)",
+          "oklch(25% 0.017 253.9)",
+          "oklch(35% 0.017 253.9)",
+          "oklch(45% 0.017 253.9)",
+          "oklch(55% 0.017 253.9)",
+          "oklch(70% 0.017 253.9)",
+          "oklch(85% 0.017 253.9)",
+          "oklch(95% 0.017 253.9)"
+        ],
+        "theme": "dark"
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "oklch(35.0% 0.014 256.8)",
+        "tonalRamp": [
+          "oklch(15% 0.014 256.8)",
+          "oklch(25% 0.014 256.8)",
+          "oklch(35% 0.014 256.8)",
+          "oklch(45% 0.014 256.8)",
+          "oklch(55% 0.014 256.8)",
+          "oklch(70% 0.014 256.8)",
+          "oklch(85% 0.014 256.8)",
+          "oklch(95% 0.014 256.8)"
+        ],
+        "theme": "dark"
+      },
+      "rule-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Rule (dark)",
+        "canonical": "oklch(52.8% 0.020 256.3)",
+        "tonalRamp": [
+          "oklch(15% 0.020 256.3)",
+          "oklch(25% 0.020 256.3)",
+          "oklch(35% 0.020 256.3)",
+          "oklch(45% 0.020 256.3)",
+          "oklch(55% 0.020 256.3)",
+          "oklch(70% 0.020 256.3)",
+          "oklch(85% 0.020 256.3)",
+          "oklch(95% 0.020 256.3)"
+        ],
+        "theme": "dark"
+      },
+      "action-dark": {
+        "role": "primary",
+        "displayName": "Cobalt Ink (dark)",
+        "canonical": "oklch(76.7% 0.119 272.7)",
+        "tonalRamp": [
+          "oklch(15% 0.119 272.7)",
+          "oklch(25% 0.119 272.7)",
+          "oklch(35% 0.119 272.7)",
+          "oklch(45% 0.119 272.7)",
+          "oklch(55% 0.119 272.7)",
+          "oklch(70% 0.119 272.7)",
+          "oklch(85% 0.119 272.7)",
+          "oklch(95% 0.119 272.7)"
+        ],
+        "theme": "dark"
+      },
+      "action-ink-dark": {
+        "role": "primary",
+        "displayName": "Ink on Cobalt (dark)",
+        "canonical": "oklch(19.8% 0.060 272.6)",
+        "tonalRamp": [
+          "oklch(15% 0.060 272.6)",
+          "oklch(25% 0.060 272.6)",
+          "oklch(35% 0.060 272.6)",
+          "oklch(45% 0.060 272.6)",
+          "oklch(55% 0.060 272.6)",
+          "oklch(70% 0.060 272.6)",
+          "oklch(85% 0.060 272.6)",
+          "oklch(95% 0.060 272.6)"
+        ],
+        "theme": "dark"
+      },
+      "action-soft-dark": {
+        "role": "primary",
+        "displayName": "Cobalt Wash (dark)",
+        "canonical": "oklch(29.5% 0.059 273.0)",
+        "tonalRamp": [
+          "oklch(15% 0.059 273.0)",
+          "oklch(25% 0.059 273.0)",
+          "oklch(35% 0.059 273.0)",
+          "oklch(45% 0.059 273.0)",
+          "oklch(55% 0.059 273.0)",
+          "oklch(70% 0.059 273.0)",
+          "oklch(85% 0.059 273.0)",
+          "oklch(95% 0.059 273.0)"
+        ],
+        "theme": "dark"
+      },
+      "good-dark": {
+        "role": "tone",
+        "displayName": "Filed Green (dark)",
+        "canonical": "oklch(76.0% 0.127 155.6)",
+        "tonalRamp": [
+          "oklch(15% 0.127 155.6)",
+          "oklch(25% 0.127 155.6)",
+          "oklch(35% 0.127 155.6)",
+          "oklch(45% 0.127 155.6)",
+          "oklch(55% 0.127 155.6)",
+          "oklch(70% 0.127 155.6)",
+          "oklch(85% 0.127 155.6)",
+          "oklch(95% 0.127 155.6)"
+        ],
+        "theme": "dark"
+      },
+      "ok-dark": {
+        "role": "tone",
+        "displayName": "Ochre (dark)",
+        "canonical": "oklch(79.0% 0.125 90.6)",
+        "tonalRamp": [
+          "oklch(15% 0.125 90.6)",
+          "oklch(25% 0.125 90.6)",
+          "oklch(35% 0.125 90.6)",
+          "oklch(45% 0.125 90.6)",
+          "oklch(55% 0.125 90.6)",
+          "oklch(70% 0.125 90.6)",
+          "oklch(85% 0.125 90.6)",
+          "oklch(95% 0.125 90.6)"
+        ],
+        "theme": "dark"
+      },
+      "warn-dark": {
+        "role": "tone",
+        "displayName": "Rust (dark)",
+        "canonical": "oklch(78.3% 0.121 57.8)",
+        "tonalRamp": [
+          "oklch(15% 0.121 57.8)",
+          "oklch(25% 0.121 57.8)",
+          "oklch(35% 0.121 57.8)",
+          "oklch(45% 0.121 57.8)",
+          "oklch(55% 0.121 57.8)",
+          "oklch(70% 0.121 57.8)",
+          "oklch(85% 0.121 57.8)",
+          "oklch(95% 0.121 57.8)"
+        ],
+        "theme": "dark"
+      },
+      "bad-dark": {
+        "role": "tone",
+        "displayName": "Stamp Red (dark)",
+        "canonical": "oklch(76.8% 0.137 26.1)",
+        "tonalRamp": [
+          "oklch(15% 0.137 26.1)",
+          "oklch(25% 0.137 26.1)",
+          "oklch(35% 0.137 26.1)",
+          "oklch(45% 0.137 26.1)",
+          "oklch(55% 0.137 26.1)",
+          "oklch(70% 0.137 26.1)",
+          "oklch(85% 0.137 26.1)",
+          "oklch(95% 0.137 26.1)"
+        ],
+        "theme": "dark"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The readiness band on the cover label only. 28px in the panel and on phones."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "The product name beside the icon in the masthead and panel header."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings. Sleeve titles use 15px at the same weight."
+      },
+      "title-sm": {
+        "displayName": "Title small",
+        "purpose": "Sub-headings inside a section, Fix first, fieldset heads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, max 72ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, hints, group titles, index tabs, cover facts. 11.5px for the band scale and sleeve kind."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Sleeve numbers, dates, amounts and file sizes in tabular mono."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sleeve-lip",
+        "value": "inset 0 4px 0 var(--sheet-2), inset 0 5px 0 var(--rule)",
+        "purpose": "The printed lip along the top inside edge of a sleeve. Not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-file",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Index tab slide (0.15s) and readiness meter fill (0.3s)."
+      },
+      {
+        "name": "duration-state",
+        "value": "0.12s",
+        "purpose": "Border and background changes on buttons, slots and tabs."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none",
+        "purpose": "All transitions drop under prefers-reduced-motion: reduce."
+      }
+    ],
+    "borders": [
+      {
+        "name": "rule",
+        "value": "1px solid var(--rule)",
+        "purpose": "Sheet edges and list dividers."
+      },
+      {
+        "name": "empty-frame",
+        "value": "1px dashed var(--rule-strong)",
+        "purpose": "Slots and the front pocket: an empty place for a paper."
+      },
+      {
+        "name": "cover-head",
+        "value": "3px solid var(--ink)",
+        "purpose": "Head rule on the cover label only."
+      },
+      {
+        "name": "focus",
+        "value": "2px solid var(--action), offset 2px",
+        "purpose": "Focus outline on every focusable element."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "860px",
+        "purpose": "One column; index repacks into a grid of whole cells."
+      },
+      {
+        "name": "phone",
+        "value": "560px",
+        "purpose": "Smaller thumbnails; paper actions on their own row."
+      }
+    ],
+    "themes": {
+      "light": "default :root tokens",
+      "dark": "@media (prefers-color-scheme: dark) on :root:not([data-theme=\"light\"]); tokens with the -dark suffix"
+    },
+    "cssVariables": "Tokens ship as custom properties on :root in src/ui.css (--board, --sheet, --sheet-2, --ink, --ink-2, --rule, --rule-strong, --action, --action-ink, --action-soft, --good, --ok, --warn, --bad, --mono, --sans). A -dark frontmatter key is the same variable under the dark media query."
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default pressable: sheet fill, strong rule, cobalt border on hover.",
+      "html": "<button class=\"ds-btn\">Choose a folder</button>",
+      "css": ".ds-btn { font: 550 13px/1.5 var(--sans); border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink); border-radius: 3px; padding: 6px 12px; min-height: 32px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: border-color .12s, background-color .12s; } .ds-btn:hover { border-color: var(--action); } .ds-btn:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } .ds-btn:disabled { opacity: .5; cursor: default; border-color: var(--rule); }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a task area.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Choose files or a zip</button>",
+      "css": ".ds-btn { font: 550 13px/1.5 var(--sans); border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink); border-radius: 3px; padding: 6px 12px; min-height: 32px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: border-color .12s, background-color .12s; } .ds-btn:hover { border-color: var(--action); } .ds-btn:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } .ds-btn:disabled { opacity: .5; cursor: default; border-color: var(--rule); } .ds-btn-primary { background: var(--action); border-color: var(--action); color: var(--action-ink); } .ds-btn-primary:hover { background: color-mix(in srgb, var(--action) 88%, var(--ink)); }"
+    },
+    {
+      "name": "Link Button",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Inline action set as underlined cobalt text.",
+      "html": "<button class=\"ds-link\">Upload missing →</button>",
+      "css": ".ds-link { font: 550 13px/1.5 var(--sans); border: 0; background: none; padding: 0; color: var(--action); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; } .ds-link:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field: Pencil label above a ruled 2px box.",
+      "html": "<label class=\"ds-field\"><span>Monthly income (PKR)</span><input value=\"185000\"></label>",
+      "css": ".ds-field { display: block; font: 14px/1.5 var(--sans); } .ds-field > span { display: block; font-size: 12.5px; color: var(--ink-2); margin-bottom: 4px; } .ds-field input { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 2px; padding: 6px 8px; min-height: 34px; width: 100%; box-sizing: border-box; caret-color: var(--action); } .ds-field input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }"
+    },
+    {
+      "name": "Index Tabs",
+      "kind": "nav",
+      "refersTo": "index-tab",
+      "description": "Dashboard rail: numbered tabs with a filed check or an empty frame.",
+      "html": "<ol class=\"ds-index\"><li><a href=\"#\">01 <span>Passport</span><i class=\"ds-good\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 8.5l3 3 6-7\"/></svg></i></a></li><li><a href=\"#\" class=\"ds-empty\">02 <span>Passport photo</span><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"2 2\" aria-hidden=\"true\"><path d=\"M2.5 2.5h11v11h-11z\"/></svg></a></li></ol>",
+      "css": ".ds-index { list-style: none; margin: 0; padding: 0; width: 200px; font: 12.5px/1.5 var(--sans); } .ds-index li + li { margin-top: 3px; } .ds-index a { display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 12px; background: var(--sheet); border: 1px solid var(--rule); border-left: 0; border-radius: 0 3px 3px 0; color: var(--ink); text-decoration: none; font-family: var(--mono); font-size: 12px; transition: transform .15s cubic-bezier(.16,1,.3,1), border-color .12s; } .ds-index a span { flex: 1; font-family: var(--sans); font-size: 12.5px; } .ds-index a svg { width: 14px; height: 14px; } .ds-index a:hover { transform: translateX(-3px); border-color: var(--action); } .ds-index a:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } .ds-index a.ds-empty { background: var(--sheet-2); color: var(--ink-2); } .ds-good { color: var(--good); display: inline-flex; }"
+    },
+    {
+      "name": "Printed Label",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "A status word in a 1px tone-ink box. Never a filled pill.",
+      "html": "<span class=\"ds-pill ds-bad\">Missing</span> <span class=\"ds-pill ds-good\">OK</span>",
+      "css": ".ds-pill { display: inline-block; border: 1px solid currentColor; border-radius: 2px; padding: 0 6px; font: 650 11.5px/18px var(--sans); } .ds-bad { color: var(--bad); } .ds-good { color: var(--good); }"
+    },
+    {
+      "name": "Sleeve",
+      "kind": "card",
+      "refersTo": "sleeve",
+      "description": "A numbered sheet with a lip; empty sleeves hold a dashed slot.",
+      "html": "<div class=\"ds-sleeve\"><div class=\"ds-sleeve-head\"><span class=\"ds-no\">02</span><strong>Passport photo</strong><span class=\"ds-kind\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"2 2\" aria-hidden=\"true\"><path d=\"M2.5 2.5h11v11h-11z\"/></svg> Empty</span></div><div class=\"ds-slot\">Recent photo that meets the destination's size and background spec.</div></div>",
+      "css": ".ds-sleeve { background: var(--sheet); border: 1px solid var(--rule); box-shadow: inset 0 4px 0 var(--sheet-2), inset 0 5px 0 var(--rule); padding: 18px 16px 16px; font: 14px/1.5 var(--sans); color: var(--ink); } .ds-sleeve-head { display: flex; align-items: baseline; gap: 10px; } .ds-sleeve-head strong { font-size: 15px; font-weight: 650; } .ds-no { font: 12px var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 22px; } .ds-kind { margin-left: auto; font-size: 11.5px; color: var(--ink-2); display: inline-flex; gap: 4px; align-items: center; } .ds-slot { margin-top: 12px; border: 1px dashed var(--rule-strong); border-radius: 2px; padding: 14px; color: var(--ink-2); font-size: 13px; transition: background-color .12s, border-color .12s; } .ds-slot:hover { border-color: var(--action); background: var(--action-soft); }"
+    },
+    {
+      "name": "Band Scale",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Four printed readiness steps on one rule; the current step is a tone-ink square and bold word.",
+      "html": "<ol class=\"ds-scale\"><li class=\"ds-on\">High risk</li><li>Needs work</li><li>Fair</li><li>Strong</li></ol>",
+      "css": ".ds-scale { list-style: none; margin: 14px 0 0; padding: 10px 0 0; display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--rule-strong); font: 11.5px/1.5 var(--sans); color: var(--ink-2); width: 320px; } .ds-scale li { position: relative; padding-left: 2px; } .ds-scale li::before { content: \"\"; position: absolute; top: -14px; left: 0; width: 1px; height: 7px; background: var(--rule-strong); } .ds-scale li.ds-on { font-weight: 700; color: var(--bad); } .ds-scale li.ds-on::before { top: -15px; width: 9px; height: 9px; background: currentColor; }"
+    },
+    {
+      "name": "Impact Mark",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Arrow, three-step bars and the word High / Medium / Low.",
+      "html": "<span class=\"ds-impact\"><svg viewBox=\"0 0 16 16\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 13V3M4 7l4-4 4 4\"/></svg><span class=\"ds-bars\"><i class=\"on\"></i><i class=\"on\"></i><i></i></span>Medium</span>",
+      "css": ".ds-impact { display: inline-flex; align-items: center; gap: 5px; width: 92px; font: 650 12px/1.5 var(--sans); color: var(--good); } .ds-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; } .ds-bars i { width: 3px; background: var(--rule); } .ds-bars i:nth-child(1) { height: 5px; } .ds-bars i:nth-child(2) { height: 8px; } .ds-bars i:nth-child(3) { height: 11px; } .ds-bars i.on { background: currentColor; }"
+    },
+    {
+      "name": "Error Notice",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Ruled box with a bold red Check: prefix.",
+      "html": "<div class=\"ds-notice\">3 required documents missing: Application form, Cover letter, CNIC.</div>",
+      "css": ".ds-notice { border: 1px solid var(--bad); background: var(--sheet); border-radius: 2px; padding: 10px 12px; font: 13px/1.5 var(--sans); color: var(--ink); } .ds-notice::before { content: \"Check: \"; font-weight: 700; color: var(--bad); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clear-Sleeve File",
+    "overview": "The dashboard is the applicant's own visa file. Each document has a numbered clear sleeve in checklist order, and an empty sleeve is a missing paper you can see at a glance. The readiness band is printed on the file's cover label, next to the fix that matters most. The side panel on a visa website is the same file in compact form: the cover label, then index tabs, then the sleeves with Open and Save.\n\nThe world is paper and print. White sheets sit on a cool grey board. Edges are 1px ruled lines with square or near-square corners. State is a printed mark: a drawn check, a dashed empty frame, a tick on a four-step scale, three impact bars. Colour is spent in one place for action (cobalt ink on things you can press) and in four tone inks that always travel with words. Density is high and calm: a long checklist reads like a filled form, not a feed of cards.\n\nDark mode keeps the same file under low light: a near-black board, graphite sheets, light ink and a lighter cobalt. It follows the system setting (`prefers-color-scheme`) unless the page sets `data-theme=\"light\"`.",
+    "keyCharacteristics": [
+      "White sheets on a grey board, 1px ruled edges, no drop shadows.",
+      "Numbered sleeves in checklist order. Empty sleeves stay visible as dashed slots.",
+      "Printed marks for state, always beside a word.",
+      "One action colour, cobalt, only on pressables and drop targets.",
+      "Data (dates, amounts, sizes, sleeve numbers) in tabular mono. Everything else in the system sans.",
+      "A 3px ink head rule marks the cover label as the top of the file.",
+      "The icon is a white sheet with one index tab on a cobalt tile (`static/icons/`), shown at 28px in the dashboard masthead and 22px in the panel."
+    ],
+    "rules": [
+      {
+        "name": "The Pressable Ink Rule",
+        "body": "Cobalt appears only on things you can press, link text and live drop targets. Status, headings and decoration never use it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Words Ride Along Rule",
+        "body": "A tone ink never carries meaning alone. Every band, impact level and status prints its word next to the mark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typed Entry Rule",
+        "body": "A number the user may compare (date, amount, size, sleeve number) is set in tabular mono. Labels and prose stay in the sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight Steps Rule",
+        "body": "Hierarchy comes from weight (400, 550, 650, 700, 750) and size, never from colour or uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat File Rule",
+        "body": "Sheets lie flat on the board. Layering is a change of tone or a ruled line, never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every sheet on Board Grey with a 1px Hairline border and 2px corners.",
+      "**Do** show an empty sleeve as a dashed slot, in checklist order, so a missing paper is visible.",
+      "**Do** print the word beside every tone mark: band names, High / Medium / Low, Filed / Empty.",
+      "**Do** keep Cobalt for buttons, links, focus, the meter and live drop targets.",
+      "**Do** set dates, amounts, sizes and sleeve numbers in tabular mono.",
+      "**Do** keep the 3px ink head rule on the cover label, on the dashboard and in the panel.",
+      "**Do** keep motion short (0.12 to 0.3s) and drop all transitions under `prefers-reduced-motion`.",
+      "**Do** repack the index tabs into whole grid cells at narrow widths."
+    ],
+    "donts": [
+      "**Don't** add drop shadows to sheets. Depth is tone and rule.",
+      "**Don't** use filled colour pills for state. Use a printed mark or a ruled label with its word.",
+      "**Don't** use Cobalt for status, headings or decoration.",
+      "**Don't** use rounded SaaS cards, cream with serif, neon on dark, gradient text or glass.",
+      "**Don't** draw punched holes in the sleeve margin. They read as radio buttons.",
+      "**Don't** use emoji flags. Windows renders them as letter pairs.",
+      "**Don't** use glyph or font icons. Draw marks as inline SVG in the shared stroke.",
+      "**Don't** present the band as a chance of approval. The scale shows four words, never a percentage."
+    ]
+  }
+}

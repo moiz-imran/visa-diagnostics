@@ -1,0 +1,434 @@
+/* The applicant's visa file: white sheets on a grey board, 1px ruled edges,
+   printed marks for state, and one action colour (cobalt) on pressables only. */
+:root {
+  --board: #e3e6ea;
+  --sheet: #ffffff;
+  --sheet-2: #f4f5f7;
+  --ink: #16191d;
+  --ink-2: #4a525c;
+  --rule: #cdd2d8;
+  --rule-strong: #8a929c;
+  --action: #2340c4;
+  --action-ink: #ffffff;
+  --action-soft: #e7ebfb;
+  --good: #17703a;
+  --ok: #7a5c00;
+  --warn: #a5450b;
+  --bad: #b0261c;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --board: #111316;
+    --sheet: #1b1e22;
+    --sheet-2: #212529;
+    --ink: #e8eaed;
+    --ink-2: #a6aeb8;
+    --rule: #363b42;
+    --rule-strong: #646c77;
+    --action: #9aaeff;
+    --action-ink: #0d1230;
+    --action-soft: #232a4a;
+    --good: #66c98e;
+    --ok: #d9b752;
+    --warn: #f2a467;
+    --bad: #ff8f85;
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--board);
+  color: var(--ink);
+  font: 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+::selection {
+  background: var(--action-soft);
+  color: var(--ink);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 13px;
+  font-weight: 650;
+}
+p {
+  margin: 0;
+  max-width: 72ch;
+}
+a {
+  color: var(--action);
+  text-underline-offset: 3px;
+}
+.muted {
+  color: var(--ink-2);
+}
+.small {
+  font-size: 12.5px;
+}
+.data {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* A sheet in the file. Square corners, one ruled edge, no shadow. */
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 16px 18px;
+}
+.stack > * + * {
+  margin-top: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.spread {
+  justify-content: space-between;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+button,
+.btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  border-radius: 3px;
+  padding: 6px 12px;
+  min-height: 32px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    border-color 0.12s,
+    background-color 0.12s;
+}
+button:hover,
+.btn:hover {
+  border-color: var(--action);
+}
+button.primary {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--action-ink);
+}
+button.primary:hover {
+  background: color-mix(in srgb, var(--action) 88%, var(--ink));
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  border-color: var(--rule);
+}
+button.link {
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 0;
+  color: var(--action);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+button.icon {
+  padding: 4px 10px;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  padding: 6px 8px;
+  min-height: 34px;
+  width: 100%;
+  accent-color: var(--action);
+  caret-color: var(--action);
+}
+input::placeholder {
+  color: var(--ink-2);
+}
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 0;
+  flex: none;
+}
+label {
+  display: block;
+}
+label > span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+label.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+label.check > input {
+  margin-top: 2px;
+}
+label.check > span {
+  display: inline;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* Printed marks */
+.mark {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tone-good {
+  color: var(--good);
+}
+.tone-ok {
+  color: var(--ok);
+}
+.tone-warn {
+  color: var(--warn);
+}
+.tone-bad {
+  color: var(--bad);
+}
+/* A label printed in a ruled box: tone colour for the text and the rule, words always present. */
+.pill {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding: 0 6px;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 18px;
+}
+.meter {
+  height: 4px;
+  background: var(--rule);
+}
+.meter > div {
+  height: 100%;
+  background: var(--action);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list > li {
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+.list > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.list > li:last-child {
+  padding-bottom: 0;
+}
+.empty {
+  text-align: center;
+  padding: 24px 12px;
+}
+.notice {
+  border: 1px solid var(--rule);
+  background: var(--sheet-2);
+  border-radius: 2px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.notice.error {
+  border-color: var(--bad);
+  background: var(--sheet);
+}
+.notice.error::before {
+  content: "Check: ";
+  font-weight: 700;
+  color: var(--bad);
+}
+
+/* Readiness: four printed steps on one rule. */
+.band-scale {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule-strong);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.band-scale li {
+  position: relative;
+  padding-left: 2px;
+}
+.band-scale li::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 1px;
+  height: 7px;
+  background: var(--rule-strong);
+}
+.band-scale li.on {
+  font-weight: 700;
+}
+.band-scale li.on::before {
+  top: -15px;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+}
+.band-label {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+.next-step {
+  font-size: 13.5px;
+}
+
+/* Impact: fixed three-step ramp, arrow and word beside it. */
+.impact {
+  flex: none;
+  width: 92px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.impact .mark {
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.8;
+}
+.impact-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.impact-bars i {
+  width: 3px;
+  background: var(--rule);
+}
+.impact-bars i:nth-child(1) {
+  height: 5px;
+}
+.impact-bars i:nth-child(2) {
+  height: 8px;
+}
+.impact-bars i:nth-child(3) {
+  height: 11px;
+}
+.impact-bars i.on {
+  background: currentColor;
+}
+
+/* A sleeve: the sheet with a sleeve lip on top. */
+.sleeve {
+  position: relative;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  box-shadow:
+    inset 0 4px 0 var(--sheet-2),
+    inset 0 5px 0 var(--rule);
+  padding: 18px 16px 16px;
+  scroll-margin-top: 16px;
+}
+.sleeve-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  min-width: 22px;
+}
+.sleeve-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.sleeve-kind {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.slot {
+  border: 1px dashed var(--rule-strong);
+  border-radius: 2px;
+  padding: 14px;
+  color: var(--ink-2);
+  font-size: 13px;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s;
+}
+.slot.over {
+  border-color: var(--action);
+  background: var(--action-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
