@@ -28,6 +28,8 @@ Visa Diagnostics is a Chrome extension (Manifest V3) for Pakistani passport hold
 | `src/lib/dom.js`                                                   | `h()` element builder (text only, never HTML)                                                          |
 | `test/`                                                            | Vitest unit tests                                                                                      |
 | `docs/demo.md`                                                     | Steps to record a demo with the sample applicant                                                       |
+| `release-please-config.json`, `.release-please-manifest.json`      | release-please config. See "Releases" in `CONTRIBUTING.md`                                             |
+| `.github/workflows/`                                               | `ci.yml`, `pr-title.yml`, `release.yml` (release PR, zip on each GitHub release), `scorecard.yml`      |
 | `docs/store-listing.md`, `docs/privacy-policy.md`, `store-assets/` | Chrome Web Store copy, privacy policy and images                                                       |
 | `dist/`                                                            | Build output. Generated, git-ignored                                                                   |
 
@@ -58,6 +60,7 @@ Running the extension needs Chrome. AI intake and AI review need the user's Anth
 - Tests live in `test/*.test.js` and use Vitest (`test`, `beforeEach`) with `node:assert/strict`. Tests that touch Chrome APIs stub `globalThis.chrome` (see `test/demo.test.js`).
 - Runtime dependencies are only `@anthropic-ai/sdk`, `fflate` and `pdfjs-dist`. Dev dependencies: `esbuild`, `oxlint` and `oxfmt` (pinned to an exact version, because its output can change before 1.0).
 - Commit messages and PR titles: Conventional Commits with a short lowercase imperative subject (for example `feat: add drop-anything document intake with auto-sorting and extraction`). The squash commit takes the PR title, and release-please reads it to pick the next version.
+- Pick the PR type by what users get. `fix:` releases a patch, `feat:` a minor version, and `feat!:` or a `BREAKING CHANGE:` footer a major version. Use `docs:`, `test:`, `refactor:`, `ci:` or `chore:` for changes users do not get. These start no release. CI (`.github/workflows/pr-title.yml`) fails a PR whose title is not a Conventional Commit.
 - Do not edit the version in `package.json`, `package-lock.json` or `static/manifest.json`, or `CHANGELOG.md`, by hand. The release PR from release-please updates them.
 - Users see a readiness band, never a percentage. Never describe it, or any AI output, as a chance or probability of approval. The only percentage shown is the published refusal rate, with its source.
 
