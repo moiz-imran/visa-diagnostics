@@ -14,6 +14,14 @@ const main = document.getElementById("main");
 const side = document.getElementById("side");
 const cover = document.getElementById("cover");
 const savedEl = document.getElementById("saved");
+const live = document.getElementById("live");
+
+// Areas are rebuilt on every refresh, and screen readers skip live regions that arrive with text,
+// so status messages go through this one region that is always in the page.
+function announce(text) {
+  live.textContent = "";
+  requestAnimationFrame(() => (live.textContent = text));
+}
 
 let profile = {};
 let settings = {};
@@ -113,6 +121,7 @@ const SECTIONS = [
 
 let flashTimer;
 function flashSaved() {
+  announce("Saved");
   savedEl.style.opacity = 1;
   clearTimeout(flashTimer);
   flashTimer = setTimeout(() => (savedEl.style.opacity = 0), 1200);
@@ -198,9 +207,12 @@ function renderProfile() {
   );
 }
 
+// The version this tab wrote, so its own storage event does not rebuild the page a second time and drop focus.
+let ownDocsVersion;
 async function bumpDocs() {
   docs = await documents.list();
-  await chrome.storage.local.set({ docsVersion: Date.now() }); // lets open panels refresh
+  ownDocsVersion = Date.now();
+  await chrome.storage.local.set({ docsVersion: ownDocsVersion }); // lets open panels refresh
   refresh("label", "suggest", "docs");
   renderSide();
 }
@@ -228,6 +240,7 @@ async function runIntake(inputs, { demo = false } = {}) {
   intake.aiErrors = [];
   intake.progress = { stage: "unpacking" };
   refresh("intake");
+  announce("Adding documents…");
   try {
     intake.result = await processInputs(inputs, {
       demo,
@@ -243,6 +256,7 @@ async function runIntake(inputs, { demo = false } = {}) {
     intake.running = false;
     await bumpDocs();
     refresh("intake");
+    announce(intake.result.error ? `Something went wrong: ${intake.result.error}` : resultParts(intake.result).join(""));
   }
   return intake.result;
 }
@@ -268,6 +282,14 @@ async function sendQueue() {
     intake.running = false;
     await bumpDocs();
     refresh("intake");
+    const failed = intake.aiErrors.length;
+    announce(
+      intake.result?.error
+        ? `Something went wrong: ${intake.result.error}`
+        : failed
+          ? `Claude couldn't read ${failed} file(s)`
+          : "Claude finished reading the files",
+    );
   }
 }
 
@@ -374,6 +396,16 @@ function renderSample() {
   );
 }
 
+// The result line: a head in bold, then the counts.
+function resultParts(r) {
+  return [
+    `Added ${r.added.length} document${r.added.length === 1 ? "" : "s"}`,
+    r.added.length ? ` · ${r.added.length - r.needsLabel.length} sorted automatically` : "",
+    r.needsLabel.length ? ` · ${r.needsLabel.length} need${r.needsLabel.length === 1 ? "s" : ""} a quick label` : "",
+    r.duplicates.length ? ` · ${r.duplicates.length} already uploaded` : "",
+  ];
+}
+
 function renderIntake() {
   const fileInput = h("input", {
     type: "file",
@@ -436,7 +468,7 @@ function renderIntake() {
     intake.running &&
       h(
         "div",
-        { class: "stack", "aria-live": "polite" },
+        { class: "stack" },
         h("div", { class: "meter tone-good" }, h("div", { style: { transform: `scaleX(${pctDone})` } })),
         h("p", { class: "small muted" }, progressText(p)),
       ),
@@ -445,15 +477,8 @@ function renderIntake() {
       !r.error &&
       h(
         "div",
-        { class: "stack small", "aria-live": "polite" },
-        h(
-          "p",
-          {},
-          h("strong", {}, `Added ${r.added.length} document${r.added.length === 1 ? "" : "s"}`),
-          r.added.length ? ` · ${r.added.length - r.needsLabel.length} sorted automatically` : "",
-          r.needsLabel.length ? ` · ${r.needsLabel.length} need${r.needsLabel.length === 1 ? "s" : ""} a quick label` : "",
-          r.duplicates.length ? ` · ${r.duplicates.length} already uploaded` : "",
-        ),
+        { class: "stack small" },
+        h("p", {}, ...resultParts(r).map((x, i) => (i === 0 ? h("strong", {}, x) : x))),
         intake.aiErrors.length > 0 &&
           h(
             "details",
@@ -516,6 +541,7 @@ async function runReview() {
   } finally {
     review.running = false;
     refresh("review");
+    announce(review.error || "Review saved. It now shows in the panel's AI review tab.");
   }
 }
 
@@ -539,7 +565,7 @@ function renderReview() {
         : "";
   return h(
     "section",
-    { class: "card stack", "aria-live": "polite" },
+    { class: "card stack" },
     h("h2", {}, `Review with Claude: ${dest.name}`),
     review.done
       ? h("p", { class: "notice" }, "Review saved. It now shows in the panel's AI review tab. You can close this tab.")
@@ -586,16 +612,26 @@ function unqueue(id) {
   intake.queue = intake.queue.filter((d) => d.id !== id);
 }
 
-async function setType(doc, type) {
-  await documents.update(doc.id, { type, classifiedBy: "user", confidence: 1 });
-  unqueue(doc.id);
-  bumpDocs();
+// The row the user acted on is rebuilt, so focus moves to `focusAfter` (a selector) or the file.
+function refocus(focusAfter) {
+  if (!focusAfter) return;
+  const el = document.querySelector(focusAfter) ?? document.getElementById("file");
+  if (!el.matches("a, button, input, select")) el.tabIndex = -1;
+  el.focus();
 }
 
-async function removeDoc(doc) {
+async function setType(doc, type, focusAfter) {
+  await documents.update(doc.id, { type, classifiedBy: "user", confidence: 1 });
+  unqueue(doc.id);
+  await bumpDocs();
+  refocus(focusAfter);
+}
+
+async function removeDoc(doc, focusAfter) {
   await documents.remove(doc.id);
   unqueue(doc.id);
-  bumpDocs();
+  await bumpDocs();
+  refocus(focusAfter);
 }
 
 function renderNeedsLabel() {
@@ -616,15 +652,17 @@ function renderNeedsLabel() {
     h(
       "ul",
       { class: "list" },
-      unsure.map((d) => {
+      unsure.map((d, i) => {
+        const next = unsure[i + 1] ?? unsure[i - 1];
+        const after = next ? `[data-loose="${next.id}"] button` : "#file";
         const chips = [...new Set([d.type !== "unsorted" ? d.type : null, ...missing].filter(Boolean))].slice(0, 6);
         const isImage = d.mimeType.startsWith("image/");
         return h(
           "li",
-          { class: "label-row" },
+          { class: "label-row", "data-loose": d.id },
           h(
             "a",
-            { href: previewUrl(d), target: "_blank", rel: "noopener", class: "thumb", title: "Open" },
+            { href: previewUrl(d), target: "_blank", rel: "noopener", class: "thumb", title: `Open ${d.name}` },
             isImage ? h("img", { src: previewUrl(d), alt: "" }) : h("span", { class: "thumb-type" }, "PDF"),
           ),
           h(
@@ -637,17 +675,17 @@ function renderNeedsLabel() {
               chips.map((t, i) =>
                 h(
                   "button",
-                  { class: i === 0 && d.type === t ? "chip guess" : "chip", onclick: () => setType(d, t) },
+                  { class: i === 0 && d.type === t ? "chip guess" : "chip", onclick: () => setType(d, t, after) },
                   i === 0 && d.type === t ? `Yes, ${DOC_TYPES[t].label}` : DOC_TYPES[t].label,
                 ),
               ),
               h(
                 "select",
-                { class: "chip-select", "aria-label": `Other type for ${d.name}`, onchange: (e) => e.target.value && setType(d, e.target.value) },
+                { class: "chip-select", "aria-label": `Other type for ${d.name}`, onchange: (e) => e.target.value && setType(d, e.target.value, after) },
                 h("option", { value: "" }, "Something else…"),
                 Object.entries(DOC_TYPES).map(([v, x]) => h("option", { value: v }, x.label)),
               ),
-              h("button", { class: "chip quiet", onclick: () => removeDoc(d) }, "Not needed"),
+              h("button", { class: "chip quiet", onclick: () => removeDoc(d, after) }, "Not needed"),
             ),
           ),
         );
@@ -855,7 +893,7 @@ function emptySlot(c) {
   return slot;
 }
 
-function paper(d, sleeveType) {
+function paper(d, sleeveType, sleeveSel) {
   const url = previewUrl(d);
   const f = facts(d);
   const also = d.type === sleeveType ? (d.covers ?? []) : [d.type];
@@ -894,10 +932,10 @@ function paper(d, sleeveType) {
       h("a", { class: "btn", href: url, download: d.name }, "Save"),
       h(
         "select",
-        { "aria-label": `Change type of ${d.name}`, onchange: (e) => setType(d, e.target.value) },
+        { "aria-label": `Change type of ${d.name}`, onchange: (e) => setType(d, e.target.value, sleeveSel) },
         Object.entries(DOC_TYPES).map(([v, x]) => h("option", { value: v, selected: v === d.type }, x.label)),
       ),
-      h("button", { class: "quiet", "aria-label": `Delete ${d.name}`, onclick: () => removeDoc(d) }, "Delete"),
+      h("button", { class: "quiet", "aria-label": `Delete ${d.name}`, onclick: () => removeDoc(d, sleeveSel) }, "Delete"),
     ),
   );
 }
@@ -911,10 +949,10 @@ function sleeve(c) {
       "div",
       { class: "sleeve-head" },
       h("span", { class: "sleeve-no" }, pad(c.no)),
-      h("h3", { class: "sleeve-title" }, DOC_TYPES[c.type]?.label ?? c.type),
+      h("h4", { class: "sleeve-title" }, DOC_TYPES[c.type]?.label ?? c.type),
       h("span", { class: `sleeve-kind row${filed ? " tone-good" : ""}` }, mark(filed ? "filed" : "empty"), filed ? "Filed" : "Empty"),
     ),
-    filed ? c.docs.map((d) => paper(d, c.type)) : h("div", { style: { marginTop: "10px" } }, emptySlot(c)),
+    filed ? c.docs.map((d) => paper(d, c.type, `#sleeve-${c.no}`)) : h("div", { style: { marginTop: "10px" } }, emptySlot(c)),
   );
 }
 
@@ -1006,10 +1044,10 @@ const unsureDocs = () => docs.filter((d) => d.classifiedBy !== "user" && (d.type
 
 // Index tabs down the right edge of the file, one per sleeve.
 function renderIndex(a) {
-  const tab = (href, label, { no, filed } = {}) =>
+  const tab = (href, label, { no, filed, gap } = {}) =>
     h(
       "li",
-      {},
+      { class: gap ? "gap" : "" },
       h(
         "a",
         { href, class: filed === false ? "is-empty" : "" },
@@ -1026,8 +1064,7 @@ function renderIndex(a) {
       {},
       loose > 0 && tab("#loose", `Loose papers (${loose})`),
       sleeves(a).flatMap((g) => g.items.map((c) => tab(`#sleeve-${c.no}`, shortLabel(c.type), { no: pad(c.no), filed: c.docs.length > 0 }))),
-      h("li", { class: "gap" }),
-      tab("#details", "Your details"),
+      tab("#details", "Your details", { gap: true }),
       tab("#settings", "Settings"),
     ),
   ];
@@ -1133,8 +1170,9 @@ async function init() {
 chrome.storage.onChanged.addListener(async (changes) => {
   if (changes.sampleData) sample = changes.sampleData.newValue ?? null;
   if (changes.settings) settings = await getSettings();
-  if (changes.docsVersion) docs = await documents.list();
-  if (changes.sampleData || changes.docsVersion || changes.settings) {
+  const otherTab = changes.docsVersion && changes.docsVersion.newValue !== ownDocsVersion;
+  if (otherTab) docs = await documents.list();
+  if (changes.sampleData || otherTab || changes.settings) {
     refresh("review", "intake", "label", "docs");
     renderSide();
   }

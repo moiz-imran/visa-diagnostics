@@ -366,8 +366,8 @@
           transform: none;
         }
         .index .gap {
-          grid-column: 1 / -1;
-          margin-top: 0;
+          grid-column-start: 1;
+          margin-top: 8px;
         }
         .index h2 {
           margin-left: 0;
@@ -408,10 +408,10 @@
       <header class="masthead">
         <img src="icons/icon48.png" width="28" height="28" alt="" />
         <div>
-          <div class="brand">Visa Diagnostics</div>
+          <h1 class="brand">Visa Diagnostics</h1>
           <p class="muted small">Your documents stay in this browser unless you turn on Claude. The panel opens on its own on visa websites.</p>
         </div>
-        <span id="saved" class="muted small saved" role="status" style="opacity: 0">Saved</span>
+        <span id="saved" class="muted small saved" aria-hidden="true" style="opacity: 0">Saved</span>
       </header>
       <div class="layout">
         <div class="file">
@@ -421,6 +421,7 @@
         <nav id="side" class="index" aria-label="File index"></nav>
       </div>
     </div>
+    <div id="live" class="sr-only" role="status"></div>
     <script src="options.js"></script>
   </body>
 </html>
