@@ -445,7 +445,7 @@ function renderIntake() {
       !r.error &&
       h(
         "div",
-        { class: "notice stack", "aria-live": "polite" },
+        { class: "stack small", "aria-live": "polite" },
         h(
           "p",
           {},
@@ -897,7 +897,7 @@ function paper(d, sleeveType) {
         { "aria-label": `Change type of ${d.name}`, onchange: (e) => setType(d, e.target.value) },
         Object.entries(DOC_TYPES).map(([v, x]) => h("option", { value: v, selected: v === d.type }, x.label)),
       ),
-      h("button", { "aria-label": `Delete ${d.name}`, onclick: () => removeDoc(d) }, "Delete"),
+      h("button", { class: "quiet", "aria-label": `Delete ${d.name}`, onclick: () => removeDoc(d) }, "Delete"),
     ),
   );
 }
@@ -1095,7 +1095,13 @@ function renderSide() {
             top.map((i) => h("li", { class: "fix-row" }, impactChip(-i.weight), h("span", { class: "grow" }, i.fix ?? i.label))),
           )
         : h("p", { class: "small muted" }, "Nothing obvious left to fix. Check that names and dates match on every paper."),
-      h("p", { class: "disclaimer" }, a.destination.baseFact),
+      h(
+        "p",
+        { class: "disclaimer" },
+        a.destination.baseFact,
+        " ",
+        a.destination.baseUrl && h("a", { href: a.destination.baseUrl, target: "_blank", rel: "noopener" }, a.destination.baseUrlLabel ?? "Source"),
+      ),
       h("p", { class: "disclaimer" }, "A readiness check based on common refusal reasons. It does not predict the decision and is not legal advice."),
     ),
   );
