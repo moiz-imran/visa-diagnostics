@@ -14,7 +14,7 @@
     "package": "node package.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.133.0",
+    "@anthropic-ai/sdk": "^1.16.0",
     "fflate": "^0.8.3",
     "pdfjs-dist": "^6.5.438"
   },
