@@ -105,6 +105,13 @@ function scoreCard(a) {
   );
 }
 
+// render() rebuilds the tabs, so focus goes back to the chosen one.
+function select(id) {
+  state.tab = id;
+  render();
+  document.getElementById(`tab-${id}`)?.focus();
+}
+
 function tabs() {
   const items = [
     ["documents", "Documents"],
@@ -114,17 +121,29 @@ function tabs() {
   ];
   return h(
     "div",
-    { class: "tabs", role: "tablist" },
+    {
+      class: "tabs",
+      role: "tablist",
+      "aria-label": "Readiness details",
+      // Arrow keys, Home and End move between tabs, as screen readers announce them as tabs.
+      onkeydown: (e) => {
+        const i = items.findIndex(([id]) => id === state.tab);
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: items.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        select(items[(to + items.length) % items.length][0]);
+      },
+    },
     items.map(([id, label]) =>
       h(
         "button",
         {
+          id: `tab-${id}`,
           role: "tab",
           "aria-selected": String(state.tab === id),
-          onclick: () => {
-            state.tab = id;
-            render();
-          },
+          "aria-controls": "tab-panel",
+          tabindex: state.tab === id ? "0" : "-1",
+          onclick: () => select(id),
         },
         label,
       ),
@@ -388,7 +407,7 @@ function render() {
       ),
     scoreCard(a),
     tabs(),
-    h("div", { class: "card tab-body", role: "tabpanel" }, body),
+    h("div", { class: "card tab-body", role: "tabpanel", id: "tab-panel", "aria-labelledby": `tab-${state.tab}`, tabindex: "0" }, body),
     h(
       "p",
       { class: "disclaimer" },

@@ -13,7 +13,9 @@ cpSync("static", outdir, { recursive: true });
 const manifest = JSON.parse(readFileSync("static/manifest.json", "utf8"));
 manifest.version = JSON.parse(readFileSync("package.json", "utf8")).version;
 for (const war of manifest.web_accessible_resources) {
-  war.matches = war.matches.flatMap((m) => (m === "__VISA_SITES__" ? manifest.content_scripts[0].matches : [m]));
+  const expanded = war.matches.flatMap((m) => (m === "__VISA_SITES__" ? manifest.content_scripts[0].matches : [m]));
+  // Chrome rejects web_accessible_resources patterns whose path is not "/*", so keep only the origin.
+  war.matches = [...new Set(expanded.map((m) => m.replace(/^([^:]+:\/\/[^/]+)\/.*$/, "$1/*")))];
 }
 writeFileSync(`${outdir}/manifest.json`, JSON.stringify(manifest, null, 2));
 cpSync("src/panel/panel.html", `${outdir}/panel.html`);

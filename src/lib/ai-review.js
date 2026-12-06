@@ -5,6 +5,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { DESTINATIONS, DOC_TYPES } from "./destinations.js";
 import { contentBlockFor } from "./files.js";
+import { pdfText } from "./intake/pdf-text.js";
 import { assertNotDemo, isCurrentReview } from "./storage.js";
 
 export { isCurrentReview };
@@ -49,10 +50,22 @@ readiness is your judgement of how ready this file is, as it stands: high_risk (
 async function documentBlocks(docs) {
   const blocks = [];
   const skipped = [];
+  const names = []; // file name per block index, to name a file the API rejects
   let total = 0;
   for (const doc of docs) {
     if (total + doc.size > MAX_TOTAL_BYTES) {
       skipped.push(`${doc.name} (size limit reached)`);
+      continue;
+    }
+    // The API rejects the whole request for one bad PDF, so leave such files out.
+    if (
+      doc.mimeType === "application/pdf" &&
+      !(await pdfText(doc.blob).then(
+        () => true,
+        () => false,
+      ))
+    ) {
+      skipped.push(`${doc.name} (damaged or password-protected PDF)`);
       continue;
     }
     const title = `${DOC_TYPES[doc.type]?.label ?? doc.type}: ${doc.name}`;
@@ -62,9 +75,10 @@ async function documentBlocks(docs) {
       continue;
     }
     total += doc.size;
+    names[blocks.length + 1] = doc.name;
     blocks.push({ type: "text", text: `Document — ${title}` }, block);
   }
-  return { blocks, skipped };
+  return { blocks, skipped, names };
 }
 
 export async function reviewWithClaude({ apiKey, destinationId, profile, documents, assessment }) {
@@ -74,7 +88,7 @@ export async function reviewWithClaude({ apiKey, destinationId, profile, documen
   const dest = DESTINATIONS[destinationId];
   const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
 
-  const { blocks, skipped } = await documentBlocks(documents);
+  const { blocks, skipped, names } = await documentBlocks(documents);
   const checklist = {
     required_missing: assessment.checklist.required.filter((c) => !c.have).map((c) => DOC_TYPES[c.type]?.label ?? c.type),
     recommended_missing: assessment.checklist.recommended.filter((c) => !c.have).map((c) => DOC_TYPES[c.type]?.label ?? c.type),
@@ -96,7 +110,16 @@ Review the attached documents and return your assessment.`;
     system: SYSTEM,
     messages: [{ role: "user", content: [...blocks, { type: "text", text: request }] }],
   });
-  const message = await stream.finalMessage();
+  let message;
+  try {
+    message = await stream.finalMessage();
+  } catch (err) {
+    // pdf.js opened it but the API did not. The error names the block as messages.0.content.N.
+    const i = err instanceof Anthropic.BadRequestError && err.message.match(/messages\.0\.content\.(\d+)\.pdf/)?.[1];
+    if (i && names[i])
+      throw new Error(`Claude couldn't open ${names[i]}. It may be damaged or password-protected. Delete it or add a fresh copy, then run the review again.`);
+    throw err;
+  }
 
   if (message.stop_reason === "refusal") {
     throw new Error("Claude declined to review this file. Try removing unrelated documents and run it again.");
