@@ -1,5 +1,5 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "printWidth": 160,
-  "ignorePatterns": ["dist/", ".review/", "package-lock.json"]
+  "ignorePatterns": ["dist/", ".review/", "package-lock.json", "CHANGELOG.md", "static/manifest.json"]
 }
