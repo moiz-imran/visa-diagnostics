@@ -1,6 +1,6 @@
 {
   "name": "visa-diagnostics",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Chrome extension that keeps your visa documents at hand on visa websites and scores how ready your application file is.",
   "type": "module",
