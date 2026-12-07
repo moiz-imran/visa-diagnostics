@@ -1,15 +1,31 @@
 {
   "manifest_version": 3,
   "name": "Visa Diagnostics",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "119",
   "description": "Drop in your visa documents once. Get them sorted, checked against each country's requirements, and ready on visa websites.",
-  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
-  "action": { "default_title": "Visa Diagnostics" },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Visa Diagnostics"
+  },
   "options_page": "options.html",
-  "background": { "service_worker": "background.js", "type": "module" },
-  "permissions": ["storage", "unlimitedStorage", "activeTab", "scripting"],
-  "host_permissions": ["https://api.anthropic.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.anthropic.com/*"
+  ],
   "content_scripts": [
     {
       "matches": [
@@ -38,9 +54,23 @@
         "https://*.icp.gov.ae/*",
         "https://*.gdrfad.gov.ae/*"
       ],
-      "js": ["content.js"],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
-  "web_accessible_resources": [{ "resources": ["panel.html", "panel.js", "ui.css"], "matches": ["__VISA_SITES__"], "use_dynamic_url": true }]
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel.html",
+        "panel.js",
+        "ui.css"
+      ],
+      "matches": [
+        "__VISA_SITES__"
+      ],
+      "use_dynamic_url": true
+    }
+  ]
 }
