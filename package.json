@@ -14,14 +14,14 @@
     "package": "node package.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0",
-    "fflate": "^0.8.3",
+    "@anthropic-ai/sdk": "^1.19.0",
+    "fflate": "^0.8.4",
     "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "oxfmt": "0.81.0",
-    "oxlint": "^1.96.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "^1.97.0",
     "vitest": "^5.1.2"
   },
   "engines": {
